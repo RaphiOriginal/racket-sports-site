@@ -33,8 +33,9 @@ header nav a.cta{color:var(--accent);font-weight:600}
 
 /* Hero */
 .hero{padding:64px 0 40px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-@media (max-width:820px){.hero{padding-top:36px}.hero .wrap{grid-template-columns:1fr}.hero-art{min-height:0;transform:scale(.8);margin:-30px 0}.app-icon{width:64px;height:64px;margin-bottom:16px}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+@media (min-width:821px) and (max-width:1060px){.hero-art{transform:scale(.82)}}
+@media (max-width:820px){.hero{padding-top:36px}.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-art{min-height:0;transform:scale(.8);margin:-30px 0 -10px}.app-icon{width:64px;height:64px;margin-bottom:16px}}
 .app-icon{width:84px;height:84px;margin-bottom:22px;filter:drop-shadow(0 10px 24px rgba(203,48,224,.35))}
 .hero h1{font-size:clamp(2.4rem,6vw,3.6rem);letter-spacing:-.02em}
 .grad{background:linear-gradient(100deg,var(--green),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -52,6 +53,12 @@ header nav a.cta{color:var(--accent);font-weight:600}
 .phone{position:relative;width:200px;border-radius:34px;border:7px solid #10151b;overflow:hidden;background:#10151b;box-shadow:0 30px 60px rgba(0,0,0,.25)}
 .watch{position:relative;width:170px;margin:0 -40px 30px 0;z-index:1;border-radius:46px;border:12px solid #10151b;overflow:hidden;background:#000;box-shadow:0 24px 50px rgba(0,0,0,.35)}
 .watch img{border-radius:30px}
+/* Two pairs: the iPhone and the Apple Watch, in front of the Android phone and the Wear OS watch. */
+.hero-art .pair{position:relative;flex:0 0 auto;width:180px}
+.hero-art .phone{width:180px}.hero-art .android{border-radius:26px}
+.hero-art .pair+.pair{margin:0 0 -34px 16px}
+.hero-art .watch{position:absolute;left:-34px;bottom:-26px;width:122px;margin:0;border-width:9px;border-radius:36px}.hero-art .watch img{border-radius:24px}
+.hero-art .wear{left:auto;right:-26px;width:126px;border-radius:50%}.hero-art .wear img{border-radius:50%}
 
 /* Sports */
 .sports{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
@@ -69,6 +76,8 @@ header nav a.cta{color:var(--accent);font-weight:600}
 .shots figure{margin:0;flex:0 0 auto;scroll-snap-align:center;text-align:center}
 .shots figure img{width:220px;border-radius:30px;border:6px solid #10151b;background:#10151b}
 .shots figure.w img{width:180px;border-radius:40px;border-width:11px;background:#000}
+.shots figure.r img{width:200px;border-radius:50%;border-width:11px;background:#000}
+.shots figure.a img{border-radius:24px}
 .shots figcaption{font-size:.88rem;color:var(--muted);margin-top:10px}
 
 /* Pricing */
@@ -123,8 +132,8 @@ footer a{color:var(--muted)}
       <div class="badges"><span>Apple Watch & iPhone</span><span>Wear OS & Android</span><span>Garmin watches</span><span>No account</span><span>No tracking</span></div>
     </div>
     <div class="hero-art" aria-hidden="true">
-      <div class="watch"><img src="img/watch-01-match.png" alt=""></div>
-      <div class="phone"><img src="img/iphone-6.3-00-home.jpg" alt=""></div>
+      <div class="pair"><div class="phone"><img src="img/iphone-6.3-00-home.jpg" alt=""></div><div class="watch"><img src="img/watch-01-match.png" alt=""></div></div>
+      <div class="pair"><div class="phone android"><img src="img/android-history.jpg" alt=""></div><div class="watch wear"><img src="img/wear-match.png" alt=""></div></div>
     </div>
   </div>
 </section>
@@ -147,13 +156,13 @@ footer a{color:var(--muted)}
 <section id="features">
   <div class="wrap">
     <h2>Everything a match needs</h2>
-    <p class="lead muted">Count on the watch, look back on the iPhone.</p>
+    <p class="lead muted">Count on the watch, look back on your phone.</p>
     <div class="features">
       <div class="card"><div class="dot">⌚</div><h3>Made for the wrist</h3><p>Big buttons, undo and the server always in view. Sets, games, tie-breaks and changes of ends are handled for you.</p></div>
-      <div class="card"><div class="dot">📈</div><h3>History and statistics</h3><p>Every finished match in one list on the iPhone, with both sides of a match compared, and per sport your form and your results with each partner and against each opponent.</p></div>
-      <div class="card"><div class="dot">📡</div><h3>Live on the iPhone</h3><p>Follow the match being counted on the watch from your iPhone, point by point.</p></div>
-      <div class="card"><div class="dot">❤️</div><h3>Fitness and Health</h3><p>Save a match as a workout with heart rate and calories, and see where it was played on a map.</p></div>
-      <div class="card"><div class="dot">⏸</div><h3>Pause and resume</h3><p>Rain? Pause the match and pick it up later, on the watch or on the iPhone.</p></div>
+      <div class="card"><div class="dot">📈</div><h3>History and statistics</h3><p>Every finished match in one list on your phone, with both sides of a match compared, and per sport your form and your results with each partner and against each opponent.</p></div>
+      <div class="card"><div class="dot">📡</div><h3>Live on your phone</h3><p>Follow the match being counted on the watch from your phone, point by point, also on its lock screen.</p></div>
+      <div class="card"><div class="dot">❤️</div><h3>Your workout</h3><p>Save a match as a workout in Apple Health or Health Connect, with heart rate and calories, and see where it was played on a map.</p></div>
+      <div class="card"><div class="dot">⏸</div><h3>Pause and resume</h3><p>Rain? Pause the match and pick it up later, on the watch or on your phone.</p></div>
       <div class="card"><div class="dot">🔒</div><h3>Private by design</h3><p>No account, no server, no ads, no analytics. Your matches stay on your devices.</p></div>
     </div>
   </div>
@@ -164,11 +173,15 @@ footer a{color:var(--muted)}
     <h2>A look inside</h2>
     <p class="lead muted">Scroll sideways to see more.</p>
     <div class="shots">
-      <figure class="w"><img src="img/watch-01-match.png" alt="A tennis match being counted on Apple Watch" loading="lazy"><figcaption>Counting a match</figcaption></figure>
+      <figure class="w"><img src="img/watch-01-match.png" alt="A padel match being counted on Apple Watch" loading="lazy"><figcaption>Counting a match</figcaption></figure>
       <figure><img src="img/iphone-6.3-01-history.jpg" alt="The history of all matches on iPhone" loading="lazy"><figcaption>Your history</figcaption></figure>
+      <figure class="r"><img src="img/wear-match.png" alt="A padel match being counted on a Wear OS watch" loading="lazy"><figcaption>Counting on Wear OS</figcaption></figure>
+      <figure class="a"><img src="img/android-performance.jpg" alt="The win rate and the latest padel matches on an Android phone" loading="lazy"><figcaption>Your form on Android</figcaption></figure>
       <figure><img src="img/iphone-6.3-03-match-course.jpg" alt="Games per set and the momentum of a padel match" loading="lazy"><figcaption>The course of a match</figcaption></figure>
       <figure class="w"><img src="img/watch-02-result.png" alt="The result of a match on Apple Watch" loading="lazy"><figcaption>The result</figcaption></figure>
+      <figure class="a"><img src="img/android-match-result.jpg" alt="The result, the players and the comparison of a padel match on an Android phone" loading="lazy"><figcaption>A match on Android</figcaption></figure>
       <figure><img src="img/iphone-6.3-05-match-place-and-workout.jpg" alt="The place and the workout of a match" loading="lazy"><figcaption>Place and workout</figcaption></figure>
+      <figure class="r"><img src="img/wear-first-server.png" alt="Choosing who serves first on a Wear OS watch" loading="lazy"><figcaption>Who serves first?</figcaption></figure>
       <figure class="w"><img src="img/watch-03-sports.png" alt="Picking a sport on Apple Watch" loading="lazy"><figcaption>Pick a sport</figcaption></figure>
     </div>
   </div>
@@ -177,7 +190,7 @@ footer a{color:var(--muted)}
 <section id="pricing" style="padding-top:16px">
   <div class="wrap">
     <h2>Start free</h2>
-    <p class="lead muted">Purchases on the iPhone unlock the Apple Watch too, and the other way round.</p>
+    <p class="lead muted">Buy on your phone, and your watch is unlocked too. The App Store and Google Play sell separately: a purchase in one does not carry over to the other.</p>
     <div class="prices">
       <div class="card"><b>One sport free</b><p>Pick your sport when you first open the app and count as many matches as you like.</p></div>
       <div class="card"><b>More sports</b><p>A one-time purchase per sport, or all of them at once.</p></div>
@@ -227,7 +240,7 @@ footer a{color:var(--muted)}
 <footer>
   <div class="wrap">
     <span>© 2026 Raphael Brunner · Google Play and the Google Play logo are trademarks of Google LLC.</span>
-    <span><a href="support/">Support</a> · <a href="privacy/">Privacy</a> · <a href="mailto:info@racket-sports.app">Contact</a> · <a href="https://www.instagram.com/racket.sports.app/" rel="me noopener">Instagram</a></span>
+    <span><a href="support/">Support</a> · <a href="privacy/">Privacy</a> · <a href="privacy/android/">Privacy (Android)</a> · <a href="mailto:info@racket-sports.app">Contact</a> · <a href="https://www.instagram.com/racket.sports.app/" rel="me noopener">Instagram</a></span>
   </div>
 </footer>
 </body>
